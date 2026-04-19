@@ -1,0 +1,14 @@
+{
+  "name": "hmac-generator-pro",
+  "version": "1.0.0",
+  "description": "Generate secure HMAC signatures for API authentication and webhook verification. Support for SHA-256, SHA-512, and MD5 with copy-paste workflow.",
+  "main": "api/process.js",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "vercel-build": "echo 'Build complete'"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

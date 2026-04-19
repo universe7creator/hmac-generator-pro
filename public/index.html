@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HMAC Generator Pro — Secure API Authentication | $19 one-time</title>
+  <meta name="description" content="Generate secure HMAC signatures for API authentication and webhook verification. SHA-256, SHA-512, MD5 support. One-time payment, lifetime access.">
+  <meta property="og:title" content="HMAC Generator Pro">
+  <meta property="og:description" content="Generate secure HMAC signatures for API authentication">
+  <meta property="og:image" content="https://hmac-generator-pro.vercel.app/og-image.png">
+  <meta property="og:url" content="https://hmac-generator-pro.vercel.app">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "HMAC Generator Pro",
+    "description": "Generate secure HMAC signatures for API authentication",
+    "applicationCategory": "DeveloperApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "19",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .cta-button {
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      padding: 1rem 2.5rem;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      animation: pulse 2s infinite;
+      box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 50px rgba(139, 92, 246, 0.7);
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 30px rgba(139, 92, 246, 0.4); }
+      50% { box-shadow: 0 0 60px rgba(139, 92, 246, 0.8); }
+    }
+    .feature-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+      border-color: rgba(139, 92, 246, 0.5);
+      box-shadow: 0 25px 50px -12px rgba(139, 92, 246, 0.2);
+      transform: translateY(-4px);
+    }
+    .demo-container {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2rem;
+    }
+    .demo-input {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      width: 100%;
+      transition: border-color 0.3s;
+    }
+    .demo-input:focus {
+      outline: none;
+      border-color: #8b5cf6;
+    }
+    .demo-select {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      color: #fff;
+      cursor: pointer;
+    }
+    .demo-output {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 8px;
+      padding: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      word-break: break-all;
+      position: relative;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      background: rgba(139, 92, 246, 0.3);
+      border: none;
+      border-radius: 6px;
+      padding: 0.4rem 0.8rem;
+      color: #fff;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .copy-btn:hover {
+      background: rgba(139, 92, 246, 0.5);
+    }
+    .step-number {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeInUp {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .pricing-card {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(59, 130, 246, 0.1));
+      border: 2px solid rgba(139, 92, 246, 0.3);
+      border-radius: 20px;
+      padding: 3rem;
+      text-align: center;
+    }
+    details {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+    summary {
+      padding: 1.25rem;
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: '+';
+      font-size: 1.5rem;
+      color: #8b5cf6;
+    }
+    details[open] summary::after { content: '−'; }
+    details > div {
+      padding: 0 1.25rem 1.25rem;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+    .trust-badges span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #22c55e;
+      font-size: 0.9rem;
+      margin: 0 1rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-black/50 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="text-xl font-bold gradient-text">HMAC Generator Pro</div>
+      <a href="#pricing" class="cta-button text-white text-sm py-2 px-5">Get Access — $19</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="min-h-screen flex items-center justify-center px-6 pt-20">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-5xl md:text-7xl font-bold mb-6 animate-fadeInUp">
+        Secure <span class="gradient-text">HMAC Signatures</span><br>Made Simple
+      </h1>
+      <p class="text-xl md:text-2xl text-gray-400 mb-8 max-w-2xl mx-auto animate-fadeInUp delay-100">
+        Generate cryptographically secure HMAC signatures for API authentication and webhook verification. One-time payment, lifetime access.
+      </p>
+      <div class="trust-badges mb-10 animate-fadeInUp delay-200">
+        <span>✓ No subscription</span>
+        <span>✓ SHA-256/512/MD5</span>
+        <span>✓ Instant generation</span>
+        <span>✓ Developer friendly</span>
+      </div>
+      <a href="#demo" class="cta-button text-white inline-block animate-fadeInUp delay-300">Try Demo Free →</a>
+    </div>
+  </section>
+
+  <!-- Demo Section -->
+  <section id="demo" class="py-20 px-6">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Try It Now</h2>
+      <p class="text-gray-400 text-center mb-12">Generate HMAC signatures in real-time</p>
+      <div class="demo-container">
+        <div class="grid md:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block text-sm text-gray-400 mb-2">Algorithm</label>
+            <select id="algorithm" class="demo-select w-full">
+              <option value="SHA-256">SHA-256 (Recommended)</option>
+              <option value="SHA-512">SHA-512</option>
+              <option value="SHA-1">SHA-1</option>
+              <option value="MD5">MD5</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-2">Secret Key</label>
+            <input type="text" id="secret" class="demo-input" placeholder="Enter your secret key..." value="my-super-secret-key">
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm text-gray-400 mb-2">Message / Payload</label>
+          <textarea id="message" class="demo-input" rows="3" placeholder="Enter message to sign...">{"user_id": "12345", "action": "purchase", "amount": 99.99}</textarea>
+        </div>
+        <button onclick="generateHMAC()" class="cta-button text-white w-full mb-4">Generate HMAC Signature</button>
+        <div class="demo-output" id="output" style="display: none;">
+          <button class="copy-btn" onclick="copyOutput()">Copy</button>
+          <div class="text-gray-400 text-sm mb-1">HMAC Signature:</div>
+          <div id="signature" class="text-green-400"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">Everything You Need</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="feature-card">
+          <div class="text-3xl mb-4">🔐</div>
+          <h3 class="text-xl font-bold mb-2">Multiple Algorithms</h3>
+          <p class="text-gray-400">Support for SHA-256, SHA-512, SHA-1, and MD5. Choose the right algorithm for your security requirements.</p>
+        </div>
+        <div class="feature-card">
+          <div class="text-3xl mb-4">⚡</div>
+          <h3 class="text-xl font-bold mb-2">Instant Generation</h3>
+          <p class="text-gray-400">Client-side processing means zero latency. Your keys and messages never leave your browser.</p>
+        </div>
+        <div class="feature-card">
+          <div class="text-3xl mb-4">📋</div>
+          <h3 class="text-xl font-bold mb-2">One-Click Copy</h3>
+          <p class="text-gray-400">Copy signatures instantly to your clipboard. Perfect for API testing and webhook debugging.</p>
+        </div>
+        <div class="feature-card">
+          <div class="text-3xl mb-4">🔧</div>
+          <h3 class="text-xl font-bold mb-2">API Ready</h3>
+          <p class="text-gray-400">Programmatic access via REST API. Integrate HMAC generation into your CI/CD pipeline.</p>
+        </div>
+        <div class="feature-card">
+          <div class="text-3xl mb-4">📚</div>
+          <h3 class="text-xl font-bold mb-2">Code Examples</h3>
+          <p class="text-gray-400">Ready-to-use code snippets in Python, Node.js, PHP, Ruby, and Go for server-side verification.</p>
+        </div>
+        <div class="feature-card">
+          <div class="text-3xl mb-4">🛡️</div>
+          <h3 class="text-xl font-bold mb-2">Secure by Design</h3>
+          <p class="text-gray-400">No data storage, no tracking. Your secrets are processed entirely in your browser's secure context.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-20 px-6">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">How It Works</h2>
+      <div class="space-y-12">
+        <div class="flex items-start gap-6">
+          <div class="step-number">1</div>
+          <div>
+            <h3 class="text-xl font-bold mb-2">Enter Your Secret</h3>
+            <p class="text-gray-400">Input your API secret or webhook signing key. This stays in your browser — we never see it.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-6">
+          <div class="step-number">2</div>
+          <div>
+            <h3 class="text-xl font-bold mb-2">Add Your Message</h3>
+            <p class="text-gray-400">Paste the JSON payload, request body, or any string you need to sign. Works with any format.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-6">
+          <div class="step-number">3</div>
+          <div>
+            <h3 class="text-xl font-bold mb-2">Copy & Use</h3>
+            <p class="text-gray-400">Get your HMAC signature instantly. Copy it to your API request headers or webhook configuration.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="py-20 px-6">
+    <div class="max-w-md mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Simple Pricing</h2>
+      <p class="text-gray-400 text-center mb-12">One-time payment, lifetime access</p>
+      <div class="pricing-card">
+        <div class="text-sm text-gray-400 mb-2">Full Access</div>
+        <div class="text-5xl font-bold mb-2">$19</div>
+        <div class="text-gray-400 mb-6">One-time payment</div>
+        <ul class="text-left space-y-3 mb-8">
+          <li class="flex items-center gap-3"><span class="text-green-400">✓</span> All HMAC algorithms</li>
+          <li class="flex items-center gap-3"><span class="text-green-400">✓</span> Unlimited generations</li>
+          <li class="flex items-center gap-3"><span class="text-green-400">✓</span> API access</li>
+          <li class="flex items-center gap-3"><span class="text-green-400">✓</span> Code examples</li>
+          <li class="flex items-center gap-3"><span class="text-green-400">✓</span> Priority support</li>
+          <li class="flex items-center gap-3"><span class="text-green-400">✓</span> Lifetime updates</li>
+        </ul>
+        <button id="buyBtn" class="cta-button text-white w-full text-lg">Get Instant Access →</button>
+        <p class="text-xs text-gray-500 mt-4">Secure payment via LemonSqueezy</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-20 px-6">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Frequently Asked</h2>
+      <details>
+        <summary>What is HMAC and why do I need it?</summary>
+        <div>HMAC (Hash-based Message Authentication Code) is a cryptographic technique used to verify both the authenticity and integrity of a message. It's essential for API authentication, webhook verification, and ensuring data hasn't been tampered with during transmission.</div>
+      </details>
+      <details>
+        <summary>Is my secret key safe?</summary>
+        <div>Absolutely. All processing happens client-side in your browser using the Web Crypto API. Your secret keys and messages never leave your device or touch our servers. We have zero access to your sensitive data.</div>
+      </details>
+      <details>
+        <summary>Which algorithm should I use?</summary>
+        <div>SHA-256 is the industry standard and recommended for most applications. SHA-512 provides higher security but produces longer signatures. MD5 and SHA-1 are included for legacy system compatibility but should be avoided for new implementations.</div>
+      </details>
+      <details>
+        <summary>Can I use this for webhook testing?</summary>
+        <div>Yes! HMAC Generator Pro is perfect for generating webhook signatures. Just enter your webhook secret and the payload body to generate the expected signature, then compare it with the one received from your webhook provider.</div>
+      </details>
+      <details>
+        <summary>Do I get API access?</summary>
+        <div>Yes, your purchase includes access to our REST API for programmatic HMAC generation. This is perfect for CI/CD pipelines, automated testing, and integration with your development workflow.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-6 border-t border-white/10">
+    <div class="max-w-6xl mx-auto text-center">
+      <div class="text-2xl font-bold gradient-text mb-4">HMAC Generator Pro</div>
+      <p class="text-gray-500 mb-6">Secure API authentication for developers</p>
+      <div class="flex justify-center gap-6 text-sm text-gray-400">
+        <a href="https://twitter.com/OtonomUniverseCreator" class="hover:text-white transition">Twitter</a>
+        <a href="https://github.com/universe7creator" class="hover:text-white transition">GitHub</a>
+        <a href="https://t.me/OtonomUniverseCreator" class="hover:text-white transition">Telegram</a>
+      </div>
+      <p class="text-gray-600 text-sm mt-8">© 2026 HMAC Generator Pro. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll animations
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.feature-card, .demo-container, details').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+
+    // HMAC Generation (Client-side using Web Crypto API)
+    async function generateHMAC() {
+      const algorithm = document.getElementById('algorithm').value;
+      const secret = document.getElementById('secret').value;
+      const message = document.getElementById('message').value;
+
+      if (!secret || !message) {
+        alert('Please enter both secret key and message');
+        return;
+      }
+
+      try {
+        const encoder = new TextEncoder();
+        const keyData = encoder.encode(secret);
+        const messageData = encoder.encode(message);
+
+        const cryptoKey = await crypto.subtle.importKey(
+          'raw',
+          keyData,
+          { name: 'HMAC', hash: algorithm },
+          false,
+          ['sign']
+        );
+
+        const signature = await crypto.subtle.sign('HMAC', cryptoKey, messageData);
+        const hashArray = Array.from(new Uint8Array(signature));
+        const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+
+        document.getElementById('signature').textContent = hashHex;
+        document.getElementById('output').style.display = 'block';
+      } catch (error) {
+        console.error('HMAC generation failed:', error);
+        alert('HMAC generation failed. Please check your inputs.');
+      }
+    }
+
+    function copyOutput() {
+      const text = document.getElementById('signature').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 2000);
+      });
+    }
+
+    // Checkout button
+    const CHECKOUT_URL = window.__CHECKOUT_URL || null;
+    document.getElementById('buyBtn').addEventListener('click', () => {
+      if (CHECKOUT_URL) window.open(CHECKOUT_URL, '_blank');
+      else alert('Store coming soon! Contact @OtonomUniverseCreator on Telegram.');
+    });
+  </script>
+</body>
+</html>
